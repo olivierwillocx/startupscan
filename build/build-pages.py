@@ -9,7 +9,7 @@ import json, os, re, shutil, unicodedata
 from datetime import date
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = "5"                      # version des scripts/styles (cache navigateur)
+V = "9"                      # version des scripts/styles (cache navigateur)
 SITE = "https://startupscan.eu"
 
 

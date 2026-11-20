@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap");
 :root {
   --navy: #1a1a2e;
   --navy-2: #0f3460;
@@ -367,3 +368,86 @@ section:not(.block) .btn-sm, .block > .wrap > p > .btn-sm { background: var(--na
 .tri { padding-left: 0; list-style: none; margin: 0 0 8px } .tri li { margin-bottom: 4px; font-size: 13.5px }
 @media print { .tasks details > summary { display: none } .tasks details { display: block } .tasks details > *:not(summary) { display: block } }
 .topnav + .subnav { top: 49px }
+
+/* ================================================================
+   Affinage nov. 2026 — mêmes polices que l'Académie (Archivo pour
+   l'interface, Source Serif 4 pour la lecture), rouge réservé aux
+   rubriques, filets plutôt qu'ombres, chiffres alignés.
+   ================================================================ */
+:root{
+  --f-ui:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-read:"Source Serif 4",Georgia,serif;
+  --paper-inset:#f7f6f2;
+  --shadow:0 1px 2px rgba(20,20,40,.05),0 4px 14px rgba(20,20,40,.05);
+}
+body{font-family:var(--f-ui);-webkit-font-smoothing:antialiased}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.015em}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid #5B9BD8;outline-offset:2px;border-radius:4px}
+
+/* Chiffres : toujours alignés */
+.stat b,.ai-stat b,.issue-tag,.facts span,.num,table td{font-variant-numeric:tabular-nums}
+
+/* En-tête du numéro */
+.hero h1{font-weight:800;font-size:clamp(32px,4.4vw,44px);letter-spacing:-.025em}
+.hero .kicker{font-size:12px;letter-spacing:.12em;font-weight:700}
+.hero p.lead{font-family:var(--f-read);font-size:19px;line-height:1.55;color:#33334a;max-width:66ch}
+.stats{gap:0;border:1px solid var(--line);border-radius:10px;background:var(--paper);display:inline-flex;overflow:hidden}
+.stat{border:0;border-radius:0;border-right:1px solid var(--line);padding:9px 18px;background:transparent}
+.stat:last-child{border-right:0}
+.stat b{font-size:20px;font-weight:800}
+
+/* L'idée de la semaine : un vrai moment de lecture */
+.idea-week{padding:28px 32px;border-radius:12px}
+.idea-week .kicker{letter-spacing:.12em}
+.idea-week h2{font-size:clamp(22px,2.4vw,27px);font-weight:800;margin:8px 0 12px}
+.idea-week p{font-family:var(--f-read);font-size:18px;line-height:1.62;opacity:.92;max-width:68ch}
+
+/* Sections : filet + titre, rythme régulier */
+section.block{padding:40px 0 18px}
+section.block > .wrap > h2{font-size:clamp(24px,2.6vw,30px);font-weight:800;letter-spacing:-.02em}
+section.block > .wrap > p.intro{font-family:var(--f-read);font-size:17.5px;line-height:1.6;max-width:68ch;margin-bottom:24px}
+.kicker-sm{letter-spacing:.12em}
+
+/* Leviers : lecture plus nette */
+.levers{grid-template-columns:repeat(auto-fill,minmax(196px,1fr))}
+.lever{border-radius:8px;padding:12px 14px;line-height:1.5}
+.lever b{font-size:14.5px;line-height:1.3;margin-bottom:4px}
+
+/* Fiches : bordure fine, ombre discrète, survol léger */
+.grid{gap:20px}
+.card{border:1px solid var(--line);box-shadow:none;border-radius:12px;transition:box-shadow .2s ease,transform .2s ease}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-1px)}
+.card .bar{height:4px}
+.card .body{padding:16px 18px 14px}
+.card h3{font-size:18px;font-weight:800}
+.card p.desc{font-family:var(--f-read);font-size:15.5px;line-height:1.55;color:#2a2a38}
+.flow{font-size:13px;line-height:1.5;border-left:3px solid var(--line);border-radius:0 6px 6px 0;background:var(--soft)}
+.facts span{font-size:12px}
+/* La leçon : papier chaud + rubrique rouge (le rouge reste une étiquette, pas un fond) */
+.lesson{background:var(--paper-inset);border-top:1px solid var(--line);padding:13px 18px 14px;font-family:var(--f-read);font-size:15px;line-height:1.55;color:#2a2a38}
+.lesson b{font-family:var(--f-ui);letter-spacing:.12em;margin-bottom:5px}
+.src{padding:9px 18px 12px}
+
+/* Modèles, IA, encadrés */
+.model,.ai-stat,.ai-point{box-shadow:none;border:1px solid var(--line);border-radius:12px}
+.model{border-top-width:4px}
+.ai-point{border-top-width:4px}
+.model h3,.ai-point h3{font-weight:800}
+.model p,.ai-point p{font-family:var(--f-read);font-size:15px;line-height:1.55}
+.ai-stat b{font-weight:800;letter-spacing:-.02em}
+.others div{border-radius:10px;line-height:1.5}
+.callout{border-radius:10px;line-height:1.55}
+.exercise{border-radius:12px}
+
+/* Navigation : lisible, état actif net */
+.topnav a{font-size:13.5px;padding:7px 12px;transition:background .15s ease}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+@media (max-width:640px){
+  .stats{display:flex;flex-wrap:wrap;border:0;background:none;gap:8px}
+  .stat{border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+  .stat:last-child{border-right:1px solid var(--line)}
+  .idea-week{padding:22px 20px}
+  .hero p.lead{font-size:17.5px}
+  .idea-week p,.lesson,.card p.desc{font-size:16px}
+}
