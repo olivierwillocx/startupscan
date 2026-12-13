@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyse SWOT — StartupScan</title>
+  <meta name="description" content="Faites en ligne l'analyse SWOT de votre projet : forces, faiblesses, opportunités, menaces, puis trois actions. Avec un exemple et l'impression en PDF.">
+  <link rel="canonical" href="https://startupscan.eu/swot.html">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css?v=9">
+  <style>
+    .bmc-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 6px 0 16px; }
+    .bmc-bar .fld { flex: 1 1 260px; }
+    .bmc-bar label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 3px; }
+    .bmc-bar input { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 6px; font-size: 15px; font-family: inherit; }
+    .bmc-bar .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sw-axes { display: grid; grid-template-columns: 34px 1fr 1fr; gap: 8px; }
+    .sw-axes .ax { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); text-align: center; }
+    .sw-axes .ax.v { writing-mode: vertical-rl; transform: rotate(180deg); display: grid; place-items: center; }
+    .sw .b { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; box-shadow: var(--shadow); border-top: 4px solid var(--c); }
+    .sw .b h3 { font-size: 15px; color: var(--c); margin: 0; display: flex; gap: 8px; align-items: center; }
+    .sw .b h3 .n { font-size: 12px; font-weight: 800; color: #fff; background: var(--c); border-radius: 6px; width: 22px; height: 22px; display: grid; place-items: center; flex: none; }
+    .sw .b .bq { font-size: 12px; color: var(--muted); margin: 4px 0 6px; line-height: 1.35; }
+    .sw textarea, .sw-act textarea { flex: 1 0 auto; width: 100%; min-height: 130px; border: 1px dashed #cfd2dc; border-radius: 6px; padding: 7px 8px; font: inherit; font-size: 14px; line-height: 1.45; resize: vertical; background: #fcfcfe; }
+    .sw textarea:focus, .sw-act textarea:focus { outline: 2px solid var(--navy-2); border-style: solid; background: #fff; }
+    .b.s { --c: #1e8449; } .b.w { --c: #c0392b; } .b.o { --c: #2980b9; } .b.t { --c: #b9770e; }
+    .sw-act { margin-top: 14px; background: var(--navy); color: #fff; border-radius: var(--radius); padding: 16px 18px; }
+    .sw-act h3 { font-size: 18px; margin: 2px 0 4px; }
+    .sw-act .sub { font-size: 13px; opacity: .85; margin-bottom: 10px; }
+    .sw-act .g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .sw-act label { font-size: 12.5px; font-weight: 700; display: block; margin-bottom: 4px; }
+    .sw-act label span { font-weight: 400; opacity: .8; display: block; }
+    .sw-act textarea { min-height: 90px; color: var(--ink); background: #fff; border: 0; }
+    .bmc-status { font-size: 13px; color: var(--muted); margin-top: 8px; min-height: 18px; }
+    .bmc-steps { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+    .bmc-steps li { background: var(--paper); border-radius: 8px; box-shadow: var(--shadow); padding: 10px 12px; font-size: 14px; }
+    .bmc-print-head { display: none; }
+    @media (max-width: 760px) {
+      .sw-axes { grid-template-columns: 1fr; } .sw-axes .ax { display: none; }
+      .sw-act .g { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { size: A4 landscape; margin: 8mm; }
+      .masthead, .topnav, footer, .hero, .bmc-bar, .bmc-status, .bmc-guide, .sw .b .bq, .sw-act .sub { display: none !important; }
+      body, #app, main { background: #fff !important; }
+      .block { padding: 0 !important; }
+      .wrap { max-width: none !important; padding: 0 !important; }
+      .bmc-print-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+      .bmc-print-head b { font-size: 15px; color: var(--navy); }
+      .sw-axes { gap: 4px; }
+      .sw .b { box-shadow: none; border: 1px solid #888; border-top: 4px solid var(--c); padding: 5px 8px; min-height: 52mm; break-inside: avoid; }
+      .sw textarea, .sw-act textarea { height: auto !important; border: 0; padding: 2px 0; font-size: 11px; resize: none; background: #fff; min-height: 0; overflow: hidden; }
+      .sw-act { margin-top: 5px; padding: 6px 10px; background: #fff; color: var(--ink); border: 1px solid #888; break-inside: avoid; }
+      .sw-act h3 { font-size: 13px; color: var(--navy); }
+      .sw-act textarea { min-height: 18mm; }
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+<header class="masthead"><div class="wrap">
+  <a class="logo" href="./index.html"><span class="logo-icon">S</span><span class="logo-text">Startup<span>Scan</span></span></a>
+  <div class="issue-tag"><b>Outils</b><br>Analyse SWOT</div>
+</div></header>
+<nav class="topnav"><div class="wrap"><a href="./index.html" style="background:var(--red);color:#fff;font-weight:700">🎓 Académie</a><a href="./revue.html">Dernier numéro</a><a href="./fiches.html">Toutes les fiches</a><a href="./modeles.html">Qui paie ?</a><a href="./outils.html" class="active">Outils</a><a href="./glossaire.html">Glossaire</a><a href="./sans-argent.html">Sans argent</a><a href="./jeux.html">Les jeux</a><a href="./jeux-de-role.html">Jeux de rôle</a><a href="./archives.html">Archives</a><a href="./cours-ecommerce/" style="color:#004a93;font-weight:700">Cours e-commerce</a></div></nav>
+<main>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">Outil · Module 2</div><h1>L'analyse SWOT de votre projet</h1>
+  <p class="lead">Quatre cases pour regarder votre projet en face : ce qui dépend de vous (forces, faiblesses) et ce qui n'en dépend pas (opportunités, menaces). Puis la case qui compte vraiment : ce que vous en faites. Tout s'enregistre dans votre navigateur ; imprimez-le en PDF pour votre business plan.</p>
+</div></div>
+
+<section class="block"><div class="wrap">
+  <div class="bmc-bar">
+    <div class="fld"><label for="bmc-name">Nom du projet</label><input id="bmc-name" placeholder="Ex. : Café du Coin"></div>
+    <div class="fld" style="flex:0 1 220px"><label for="bmc-who">Préparé par</label><input id="bmc-who" placeholder="Votre nom"></div>
+    <div class="btns">
+      <button class="btn" id="bmc-print">Imprimer / PDF</button>
+      <button class="btn secondary" id="bmc-copy">Copier en texte</button>
+      <button class="btn ghost" id="bmc-example">Voir un exemple</button>
+      <button class="btn ghost" id="bmc-clear">Tout effacer</button>
+    </div>
+  </div>
+  <div class="bmc-print-head"><b id="bmc-ph-name">Analyse SWOT</b><span id="bmc-ph-meta"></span></div>
+  <div class="sw sw-axes" id="sw">
+    <div></div><div class="ax">Positif</div><div class="ax">Négatif</div>
+  </div>
+  <div class="sw-act">
+    <div class="kicker-sm">Et donc ?</div>
+    <h3>Trois actions tirées de votre SWOT</h3>
+    <p class="sub">Un SWOT qui ne débouche sur aucune décision ne sert à rien. Croisez les cases : une action par ligne, avec une échéance.</p>
+    <div class="g" id="sw-act"></div>
+  </div>
+  <div class="bmc-status" id="bmc-status" aria-live="polite"></div>
+</div></section>
+
+<section class="block bmc-guide"><div class="wrap">
+  <h2>Comment le remplir sans se raconter d'histoires</h2>
+  <p class="intro">Le SWOT est l'outil le plus utilisé et le plus mal fait du business plan. Cinq règles pour qu'il serve à quelque chose.</p>
+  <ul class="bmc-steps">
+    <li><b>Interne ou externe ?</b> Forces et faiblesses dépendent de vous (compétences, argent, réseau, emplacement). Opportunités et menaces viennent du dehors (marché, concurrents, lois, tendances) : vous ne les contrôlez pas.</li>
+    <li><b>Par rapport à qui ?</b> Une force n'en est une que si vous faites mieux que les concurrents. « Produits de qualité » ne veut rien dire si tout le monde le dit.</li>
+    <li><b>Des faits, pas des adjectifs.</b> « 6 ans comme barista » vaut mieux que « motivé ». « 2 chaînes à moins de 300 m » vaut mieux que « concurrence forte ».</li>
+    <li><b>Cinq lignes maximum par case.</b> Gardez les points qui pèsent vraiment, classez-les du plus important au moins important.</li>
+    <li><b>Finissez par les actions.</b> Utiliser une force pour saisir une opportunité, corriger la faiblesse la plus dangereuse, se protéger de la menace principale.</li>
+  </ul>
+  <p class="note" style="margin-top:14px;font-size:13px;color:var(--muted)">Pour nourrir les cases : <a href="./fiches.html">les fiches d'entreprises</a> pour observer vos concurrents, <a href="./index.html#/reperes/tendances">les tendances 2027</a> pour les opportunités et menaces, <a href="./canvas.html">le Business Model Canvas</a> pour relire votre modèle, et <a href="./index.html#/module/m2">le Module 2</a> de l'Académie.<br>Le texte que vous saisissez reste sur votre appareil : rien n'est envoyé.</p>
+</div></section>
+
+</main>
+<footer><div class="wrap">
+  <b>StartupScan</b> est préparé par Olivier Willocx, enseignant en entrepreneuriat et business plan à l'EPFC · <a href="mailto:olwillocx@epfc.eu">olwillocx@epfc.eu</a><br>
+  Montants et chiffres tels qu'annoncés par les entreprises ou la presse ; ce sont des données déclarées, pas des comptes audités.
+</div></footer>
+</div>
+<script>
+(function () {
+  var BLOCKS = [
+    ["s", "S", "Forces", "Interne · Ce que vous faites mieux que les autres. Compétences, expérience, emplacement, réseau, coûts, savoir-faire."],
+    ["w", "W", "Faiblesses", "Interne · Ce qui vous manque ou vous freine. Argent, temps, compétences absentes, dépendance à une personne ou un fournisseur."],
+    ["o", "O", "Opportunités", "Externe · Ce qui, autour de vous, joue en votre faveur. Tendance, besoin mal servi, nouvelle loi, aide publique, quartier qui change."],
+    ["t", "T", "Menaces", "Externe · Ce qui pourrait vous faire mal sans que vous y puissiez rien. Concurrents, prix des matières, règles, habitudes qui changent."]
+  ];
+  var ACTS = [
+    ["a1", "Attaquer", "une force pour saisir une opportunité"],
+    ["a2", "Corriger", "la faiblesse la plus dangereuse"],
+    ["a3", "Se protéger", "de la menace principale"]
+  ];
+  var EXAMPLE = {
+    name: "Café du Coin (exemple fictif)", who: "",
+    s: "6 ans d'expérience comme barista\nLocal à 50 m de la sortie de la gare : 4 000 passages par jour\nCafé 3,50 € contre 4,20 € dans les chaînes\nGrains d'un torréfacteur local, argument que les chaînes n'ont pas",
+    w: "Un seul barista : malade = boutique fermée\nAucune expérience de gestion ni de comptabilité\n15 000 € d'emprunt à rembourser dès le premier mois\nPas de place assise : rien à vendre l'après-midi",
+    o: "Nouveaux bureaux (300 employés) livrés à côté en 2027\nDemande croissante pour le local et le compostable\nAides régionales au démarrage d'activité\nCommande par message : habitude déjà prise par les navetteurs",
+    t: "Deux chaînes à moins de 300 m, avec cartes de fidélité\nPrix du café vert en hausse forte depuis deux ans\nTélétravail : moins de navetteurs le lundi et le vendredi\nTravaux de voirie annoncés devant la gare",
+    a1: "Démarcher les nouveaux bureaux avant leur ouverture : offre d'abonnement café pour les équipes (avant juin 2027)",
+    a2: "Former un étudiant pour pouvoir remplacer le barista 2 jours par semaine (dès le 2e mois)",
+    a3: "Négocier avec le torréfacteur un prix fixe sur 12 mois et prévoir 0,20 € de marge de sécurité dans le prix (à l'ouverture)"
+  };
+  var KEY = "ss-swot-v1", grid = document.getElementById("sw"), status = document.getElementById("bmc-status");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); return true; } catch (e) { return false; } }
+  function el(id) { return document.getElementById(id); }
+  function box(b) { return '<div class="b ' + b[0] + '"><h3><span class="n">' + b[1] + '</span><label for="bmc-' + b[0] + '">' + b[2] + '</label></h3><div class="bq">' + b[3] + '</div><textarea id="bmc-' + b[0] + '"></textarea></div>'; }
+  grid.innerHTML += '<div class="ax v">Interne</div>' + box(BLOCKS[0]) + box(BLOCKS[1]) + '<div class="ax v">Externe</div>' + box(BLOCKS[2]) + box(BLOCKS[3]);
+  el("sw-act").innerHTML = ACTS.map(function (a) { return '<div><label for="bmc-' + a[0] + '">' + a[1] + '<span>' + a[2] + '</span></label><textarea id="bmc-' + a[0] + '"></textarea></div>'; }).join("");
+  var AREAS = BLOCKS.map(function (b) { return b[0]; }).concat(ACTS.map(function (a) { return a[0]; }));
+  var FIELDS = ["name", "who"].concat(AREAS);
+  function collect() { var d = {}; FIELDS.forEach(function (f) { d[f] = el("bmc-" + f).value; }); return d; }
+  function grow(a) { var min = a.closest(".sw-act") ? 90 : 130; a.style.height = "auto"; a.style.height = Math.max(a.scrollHeight + 2, min) + "px"; }
+  function growAll() { AREAS.forEach(function (f) { grow(el("bmc-" + f)); }); }
+  function head() {
+    el("bmc-ph-name").textContent = "Analyse SWOT · " + (el("bmc-name").value || "Mon projet");
+    el("bmc-ph-meta").textContent = (el("bmc-who").value ? el("bmc-who").value + " · " : "") + new Date().toLocaleDateString("fr-BE") + " · startupscan.eu";
+  }
+  function fill(d) { FIELDS.forEach(function (f) { el("bmc-" + f).value = d[f] || ""; }); head(); growAll(); }
+  var t;
+  function changed() {
+    head(); clearTimeout(t);
+    t = setTimeout(function () { status.textContent = save(collect()) ? "Enregistré dans ce navigateur." : "Enregistrement impossible ici : pensez à copier votre texte."; }, 400);
+  }
+  fill(load());
+  FIELDS.forEach(function (f) { el("bmc-" + f).addEventListener("input", function () { if (this.tagName === "TEXTAREA") grow(this); changed(); }); });
+  window.addEventListener("resize", growAll);
+  el("bmc-print").onclick = function () { head(); window.print(); };
+  el("bmc-example").onclick = function () {
+    var cur = collect(), empty = AREAS.every(function (f) { return !cur[f].trim(); });
+    if (!empty && !confirm("Remplacer votre SWOT par l'exemple ? Votre texte actuel sera perdu.")) return;
+    fill(EXAMPLE); changed();
+  };
+  el("bmc-clear").onclick = function () { if (!confirm("Effacer toute l'analyse SWOT ?")) return; fill({}); changed(); };
+  el("bmc-copy").onclick = function () {
+    var d = collect();
+    var txt = "ANALYSE SWOT — " + (d.name || "Mon projet") + (d.who ? " (" + d.who + ")" : "") + "\n\n" +
+      BLOCKS.map(function (b) { return b[2].toUpperCase() + "\n" + (d[b[0]].trim() || "—"); }).join("\n\n") +
+      "\n\nET DONC ? TROIS ACTIONS\n" + ACTS.map(function (a) { return a[1] + " " + a[2] + " : " + (d[a[0]].trim() || "—"); }).join("\n") + "\n";
+    function ok() { status.textContent = "Copié. Collez-le dans votre business plan."; }
+    function fallback() { var a = document.createElement("textarea"); a.value = txt; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); ok(); } catch (e) { status.textContent = "Copie impossible : sélectionnez le texte à la main."; } a.remove(); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+  };
+})();
+</script>
+</body>
+</html>

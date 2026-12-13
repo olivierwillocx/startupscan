@@ -662,6 +662,7 @@ function vModule(id) {
     (m.mission ? missionCard(m) : "") + questionsBlock(m.id) + "</div>" +
     '<div style="display:grid;gap:20px"><div class="card pad"><span class="eyebrow">À la fin de ce module</span><ul class="obj" style="margin-top:12px">' + m.objectifs.map(function (o) { return "<li>" + esc(o) + "</li>"; }).join("") + "</ul></div>" +
     (m.id === "m1" ? '<a class="card pad" href="canvas.html" style="display:block;text-decoration:none;border-top:4px solid var(--red)"><span class="eyebrow">Outil du module</span><h3 class="h3" style="margin-top:4px">Business Model Canvas →</h3><p class="note" style="margin-top:6px">Pose ton projet sur les 9 cases du canvas, en ligne, puis imprime-le.</p></a>' : "") +
+    (m.id === "m2" ? '<a class="card pad" href="swot.html" style="display:block;text-decoration:none;border-top:4px solid var(--red)"><span class="eyebrow">Outil du module</span><h3 class="h3" style="margin-top:4px">Analyse SWOT →</h3><p class="note" style="margin-top:6px">Forces, faiblesses, opportunités, menaces de ton projet, et les trois actions que tu en tires.</p></a>' : "") +
     '<div class="card pad"><span class="eyebrow">Compétences</span><div class="chips" style="margin-top:10px">' + m.competences.map(function (c) { return '<span class="chip">' + esc(c) + "</span>"; }).join("") + '</div><p class="note">' + esc(m.duree) + "</p></div>" +
     '<div class="card pad"><span class="eyebrow">Navigation</span><div style="display:grid;gap:8px;margin-top:10px">' +
     (m.num > 1 ? '<a class="btn ghost sm" href="#/module/m' + (m.num - 1) + '">← Module ' + (m.num - 1) + "</a>" : "") +
@@ -909,6 +910,7 @@ function vRessources() {
   var cards = [
     ["jeu-kiosque.html", "jeu_kiosque", "Jeu · 20 min", "Le Kiosque", "Reprends un kiosque, gère la météo, un étudiant à 15 €/h et une dette. 15 jours pour comprendre pourquoi la caisse n’est pas le bénéfice."],
     ["canvas.html", "m1", "Outil", "Business Model Canvas", "Les 9 cases de ton modèle sur une page : à remplir en ligne, avec un exemple, et à imprimer en PDF."],
+    ["swot.html", "m2", "Outil", "Analyse SWOT", "Forces, faiblesses, opportunités, menaces… et les trois actions que tu en tires. En ligne, avec un exemple, imprimable."],
     ["#/banc", "m4", "Outil", "Le banc d’essai", "Combien de ventes pour couvrir tes charges et te payer ? Le calcul en direct."],
     ["#/reperes", "rep_erreurs", "Repères", "10 erreurs, 10 facteurs de succès, tendances 2027, 12 terrains où entreprendre", "Quatre pages chiffrées et sourcées, à relire quand tu doutes."],
     ["fiches.html", "m1", "Inspiration", "Toutes les fiches d’entreprises", "Des dizaines d’entreprises décortiquées : de quoi trouver et cadrer ton idée."],

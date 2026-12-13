@@ -265,6 +265,15 @@ def page_outils(site):
   </div>
 </div></section>
 
+<section class="block" id="swot"><div class="wrap">
+  <div class="myfiche" style="border-top:4px solid var(--red)">
+    <div class="kicker-sm">Outil · Analyse SWOT</div>
+    <h3>Regardez votre projet en face</h3>
+    <p style="font-size:14.5px">Forces, faiblesses, opportunités, menaces, puis trois actions concrètes tirées de l'analyse. En ligne, avec des consignes pour chaque case et un exemple. Imprimable en PDF.</p>
+    <p style="margin-top:10px"><a class="btn" href="./swot.html">Ouvrir l'analyse SWOT →</a></p>
+  </div>
+</div></section>
+
 <section class="block" id="parcours"><div class="wrap">
   <h2>Parcours business plan</h2>
   <p class="intro">%(paintro)s</p>
@@ -361,7 +370,7 @@ def main():
                   ensure_ascii=False, indent=2)
 
     # sitemap
-    pages = ["index.html", "fiches.html", "jeux.html", "jeux-de-role.html", "canvas.html"] + [p for p in written] \
+    pages = ["index.html", "fiches.html", "jeux.html", "jeux-de-role.html", "canvas.html", "swot.html"] + [p for p in written] \
             + ["archives/%s.html" % i["id"] for i in manifest["issues"]]
     today = date.today().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',
