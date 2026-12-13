@@ -256,6 +256,15 @@ def page_outils(site):
   </div>
 </div></section>
 
+<section class="block" id="canvas"><div class="wrap">
+  <div class="myfiche" style="border-top:4px solid var(--red)">
+    <div class="kicker-sm">Outil · Business Model Canvas</div>
+    <h3>Posez votre modèle sur une page</h3>
+    <p style="font-size:14.5px">Les 9 cases du canvas (clients, proposition de valeur, canaux, revenus, coûts…), à remplir en ligne avec des questions pour guider chaque case et un exemple. Imprimable en PDF.</p>
+    <p style="margin-top:10px"><a class="btn" href="./canvas.html">Ouvrir le Business Model Canvas →</a></p>
+  </div>
+</div></section>
+
 <section class="block" id="parcours"><div class="wrap">
   <h2>Parcours business plan</h2>
   <p class="intro">%(paintro)s</p>
@@ -352,7 +361,7 @@ def main():
                   ensure_ascii=False, indent=2)
 
     # sitemap
-    pages = ["index.html", "fiches.html", "jeux.html", "jeux-de-role.html"] + [p for p in written] \
+    pages = ["index.html", "fiches.html", "jeux.html", "jeux-de-role.html", "canvas.html"] + [p for p in written] \
             + ["archives/%s.html" % i["id"] for i in manifest["issues"]]
     today = date.today().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>',

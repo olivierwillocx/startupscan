@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Model Canvas — StartupScan</title>
+  <meta name="description" content="Remplissez en ligne le Business Model Canvas de votre projet : les 9 blocs, des questions pour guider chaque case, un exemple, l'impression en PDF.">
+  <link rel="canonical" href="https://startupscan.eu/canvas.html">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css?v=9">
+  <style>
+    .bmc-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 6px 0 16px; }
+    .bmc-bar .fld { flex: 1 1 260px; }
+    .bmc-bar label { font-size: 12px; color: var(--muted); display: block; margin-bottom: 3px; }
+    .bmc-bar input { width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 6px; font-size: 15px; font-family: inherit; }
+    .bmc-bar .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .bmc { display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: minmax(190px, auto) minmax(190px, auto) minmax(170px, auto); gap: 8px; }
+    .bmc .b { background: var(--paper); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; box-shadow: var(--shadow); }
+    .bmc .b h3 { font-size: 13.5px; color: var(--navy); margin: 0; display: flex; justify-content: space-between; gap: 6px; align-items: baseline; }
+    .bmc .b h3 .n { font-size: 11px; font-weight: 700; color: #fff; background: var(--navy-2); border-radius: 10px; padding: 1px 7px; flex: none; }
+    .bmc .b.vp { border-top: 4px solid var(--red); }
+    .bmc .b.vp h3 .n { background: var(--red); }
+    .bmc .b .bq { font-size: 11.5px; color: var(--muted); margin: 4px 0 6px; line-height: 1.35; }
+    .bmc .b textarea { flex: 1 0 auto; width: 100%; min-height: 110px; border: 1px dashed #cfd2dc; border-radius: 6px; padding: 7px 8px; font: inherit; font-size: 13.5px; line-height: 1.45; resize: vertical; background: #fcfcfe; }
+    .bmc .b textarea:focus { outline: 2px solid var(--navy-2); border-style: solid; background: #fff; }
+    .b.kp { grid-column: 1 / 3; grid-row: 1 / 3; }
+    .b.ka { grid-column: 3 / 5; grid-row: 1; }
+    .b.kr { grid-column: 3 / 5; grid-row: 2; }
+    .b.vp { grid-column: 5 / 7; grid-row: 1 / 3; }
+    .b.cr { grid-column: 7 / 9; grid-row: 1; }
+    .b.ch { grid-column: 7 / 9; grid-row: 2; }
+    .b.cs { grid-column: 9 / 11; grid-row: 1 / 3; }
+    .b.co { grid-column: 1 / 6; grid-row: 3; }
+    .b.rs { grid-column: 6 / 11; grid-row: 3; }
+    .bmc-status { font-size: 13px; color: var(--muted); margin-top: 8px; min-height: 18px; }
+    .bmc-steps { counter-reset: s; list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+    .bmc-steps li { background: var(--paper); border-radius: 8px; box-shadow: var(--shadow); padding: 10px 12px 10px 44px; position: relative; font-size: 14px; }
+    .bmc-steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 12px; top: 10px; width: 22px; height: 22px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+    .bmc-print-head { display: none; }
+    @media (max-width: 900px) {
+      .bmc { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+      .bmc .b { grid-column: auto !important; grid-row: auto !important; }
+      .b.cs { order: 1; } .b.vp { order: 2; grid-column: 1 / 3 !important; } .b.ch { order: 3; } .b.cr { order: 4; }
+      .b.rs { order: 5; grid-column: 1 / 3 !important; } .b.kr { order: 6; } .b.ka { order: 7; } .b.kp { order: 8; grid-column: 1 / 3 !important; } .b.co { order: 9; grid-column: 1 / 3 !important; }
+    }
+    @media (max-width: 560px) { .bmc { grid-template-columns: 1fr; } .bmc .b { grid-column: 1 !important; } }
+    @media print {
+      @page { size: A4 landscape; margin: 8mm; }
+      .masthead, .topnav, footer, .hero, .bmc-bar, .bmc-status, .bmc-guide, .bmc .b .bq { display: none !important; }
+      body, #app, main { background: #fff !important; }
+      .block { padding: 0 !important; }
+      .wrap { max-width: none !important; padding: 0 !important; }
+      .bmc-print-head { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+      .bmc-print-head b { font-size: 15px; color: var(--navy); }
+      .bmc { gap: 4px; grid-template-rows: 62mm 62mm 50mm; }
+      .bmc .b { box-shadow: none; border: 1px solid #888; padding: 5px 7px; break-inside: avoid; }
+      .bmc .b textarea { height: auto !important; border: 0; padding: 2px 0; font-size: 10.5px; resize: none; background: #fff; min-height: 0; overflow: hidden; }
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+<header class="masthead"><div class="wrap">
+  <a class="logo" href="./index.html"><span class="logo-icon">S</span><span class="logo-text">Startup<span>Scan</span></span></a>
+  <div class="issue-tag"><b>Outils</b><br>Business Model Canvas</div>
+</div></header>
+<nav class="topnav"><div class="wrap"><a href="./index.html" style="background:var(--red);color:#fff;font-weight:700">🎓 Académie</a><a href="./revue.html">Dernier numéro</a><a href="./fiches.html">Toutes les fiches</a><a href="./modeles.html">Qui paie ?</a><a href="./outils.html" class="active">Outils</a><a href="./glossaire.html">Glossaire</a><a href="./sans-argent.html">Sans argent</a><a href="./jeux.html">Les jeux</a><a href="./jeux-de-role.html">Jeux de rôle</a><a href="./archives.html">Archives</a><a href="./cours-ecommerce/" style="color:#004a93;font-weight:700">Cours e-commerce</a></div></nav>
+<main>
+
+<div class="hero"><div class="wrap">
+  <div class="kicker">Outil · Module 1</div><h1>Le Business Model Canvas de votre projet</h1>
+  <p class="lead">Neuf cases, une seule page : pour qui vous créez de la valeur, comment vous la livrez, ce qu'elle rapporte et ce qu'elle coûte. Remplissez-le ici, il s'enregistre tout seul dans votre navigateur. Imprimez-le ou gardez-le en PDF pour votre business plan.</p>
+</div></div>
+
+<section class="block"><div class="wrap">
+  <div class="bmc-bar">
+    <div class="fld"><label for="bmc-name">Nom du projet</label><input id="bmc-name" placeholder="Ex. : Café du Coin"></div>
+    <div class="fld" style="flex:0 1 220px"><label for="bmc-who">Préparé par</label><input id="bmc-who" placeholder="Votre nom"></div>
+    <div class="btns">
+      <button class="btn" id="bmc-print">Imprimer / PDF</button>
+      <button class="btn secondary" id="bmc-copy">Copier en texte</button>
+      <button class="btn ghost" id="bmc-example">Voir un exemple</button>
+      <button class="btn ghost" id="bmc-clear">Tout effacer</button>
+    </div>
+  </div>
+  <div class="bmc-print-head"><b id="bmc-ph-name">Business Model Canvas</b><span id="bmc-ph-meta"></span></div>
+  <div class="bmc" id="bmc"></div>
+  <div class="bmc-status" id="bmc-status" aria-live="polite"></div>
+</div></section>
+
+<section class="block bmc-guide"><div class="wrap">
+  <h2>Dans quel ordre le remplir</h2>
+  <p class="intro">Commencez par la droite, le côté client : c'est lui qui décide de tout le reste. Passez ensuite à gauche, le côté entreprise. Gardez des phrases courtes, une idée par ligne.</p>
+  <ol class="bmc-steps">
+    <li><b>Segments de clientèle</b> : qui, précisément ? Un groupe que vous pouvez aller voir demain.</li>
+    <li><b>Proposition de valeur</b> : quel problème vous réglez pour eux, mieux ou moins cher que l'existant.</li>
+    <li><b>Canaux</b> : comment ils vous découvrent, achètent et reçoivent.</li>
+    <li><b>Relations clients</b> : comment vous les gardez et les faites revenir.</li>
+    <li><b>Sources de revenus</b> : qui paie, combien, comment. Chiffrez le prix.</li>
+    <li><b>Ressources clés</b> : ce sans quoi rien ne tourne (lieu, compétences, outil, stock).</li>
+    <li><b>Activités clés</b> : ce que vous faites chaque semaine pour livrer la promesse.</li>
+    <li><b>Partenaires clés</b> : ce que vous ne faites pas vous-même, et qui le fait.</li>
+    <li><b>Structure de coûts</b> : vos frais fixes et variables. Ce chiffre alimente le <a href="./outils.html#point-mort">point mort</a>.</li>
+  </ol>
+  <p class="note" style="margin-top:14px;font-size:13px;color:var(--muted)">Pour aller plus loin : <a href="./modeles.html">Qui paie ? Les modèles d'affaires</a> pour la case revenus, <a href="./fiches.html">les fiches d'entreprises</a> pour voir des modèles qui marchent, et <a href="./index.html#/module/m1">le Module 1</a> de l'Académie.<br>Le Business Model Canvas a été conçu par Alexander Osterwalder (Strategyzer) et est diffusé sous licence Creative Commons BY-SA 3.0. Le texte que vous saisissez reste sur votre appareil : rien n'est envoyé.</p>
+</div></section>
+
+</main>
+<footer><div class="wrap">
+  <b>StartupScan</b> est préparé par Olivier Willocx, enseignant en entrepreneuriat et business plan à l'EPFC · <a href="mailto:olwillocx@epfc.eu">olwillocx@epfc.eu</a><br>
+  Montants et chiffres tels qu'annoncés par les entreprises ou la presse ; ce sont des données déclarées, pas des comptes audités.
+</div></footer>
+</div>
+<script>
+(function () {
+  var BLOCKS = [
+    ["kp", 8, "Partenaires clés", "Qui vous aide ? Fournisseurs, sous-traitants, alliés. Que font-ils à votre place ?"],
+    ["ka", 7, "Activités clés", "Que devez-vous faire, chaque semaine, pour tenir la promesse ?"],
+    ["kr", 6, "Ressources clés", "Sans quoi rien ne tourne : lieu, compétences, outils, stock, marque."],
+    ["vp", 2, "Proposition de valeur", "Quel problème réglez-vous ? Pourquoi vous plutôt qu'un autre ?"],
+    ["cr", 4, "Relations clients", "Comment gardez-vous le client et le faites-vous revenir ?"],
+    ["ch", 3, "Canaux", "Comment vous trouvent-ils, achètent-ils, reçoivent-ils ?"],
+    ["cs", 1, "Segments de clientèle", "Pour qui, précisément ? Le client le plus important en premier."],
+    ["co", 9, "Structure de coûts", "Frais fixes (loyer, salaires…) et variables (matière, livraison…). Lesquels pèsent le plus ?"],
+    ["rs", 5, "Sources de revenus", "Qui paie, quoi, combien, comment (vente, abonnement, commission…) ?"]
+  ];
+  var EXAMPLE = {
+    name: "Café du Coin (exemple fictif)", who: "",
+    kp: "Torréfacteur local (grains livrés chaque semaine)\nBoulangerie voisine (viennoiseries en dépôt)\nFournisseur de gobelets compostables",
+    ka: "Préparer et servir les boissons\nCommander et gérer le stock\nAnimer le compte Instagram du quartier",
+    kr: "Petit local de 25 m² près d'une gare\nMachine espresso professionnelle\nUn barista formé (vous) + un étudiant le samedi",
+    vp: "Un bon café à emporter en moins de 2 minutes, sur le chemin du travail\nPrix plus bas que les chaînes, grains de qualité\nCarte de fidélité : le 10e offert",
+    cr: "On connaît les habitués par leur prénom\nCarte de fidélité\nCommande d'avance par message",
+    ch: "La vitrine sur le passage vers la gare\nInstagram et Google Maps\nBouche-à-oreille au bureau",
+    cs: "Navetteurs pressés entre 7 h et 9 h 30\nEmployés des bureaux voisins (pause de midi)\nÉtudiants du quartier",
+    co: "Fixes : loyer 1 200 €, assurance et énergie 400 €, votre salaire\nVariables : 0,90 € par café (grains, lait, gobelet)\nDépart : machine et aménagement 15 000 €",
+    rs: "Vente au comptoir : café 3,50 €, viennoiserie 2 €\nObjectif : 120 clients par jour, 26 jours par mois\nPlus tard : abonnement mensuel pour les bureaux"
+  };
+  var KEY = "ss-bmc-v1", grid = document.getElementById("bmc"), status = document.getElementById("bmc-status");
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+  function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); return true; } catch (e) { return false; } }
+  function el(id) { return document.getElementById(id); }
+  grid.innerHTML = BLOCKS.map(function (b) {
+    return '<div class="b ' + b[0] + '"><h3><label for="bmc-' + b[0] + '">' + b[2] + '</label><span class="n" title="Ordre conseillé">' + b[1] + '</span></h3>' +
+      '<div class="bq">' + b[3] + '</div><textarea id="bmc-' + b[0] + '"></textarea></div>';
+  }).join("");
+  var FIELDS = ["name", "who"].concat(BLOCKS.map(function (b) { return b[0]; }));
+  function collect() { var d = {}; FIELDS.forEach(function (f) { d[f] = el("bmc-" + f).value; }); return d; }
+  function fill(d) { FIELDS.forEach(function (f) { el("bmc-" + f).value = d[f] || ""; }); head(); growAll(); }
+  function grow(a) { a.style.height = "auto"; a.style.height = Math.max(a.scrollHeight + 2, 110) + "px"; }
+  function growAll() { BLOCKS.forEach(function (b) { grow(el("bmc-" + b[0])); }); }
+  function head() {
+    el("bmc-ph-name").textContent = "Business Model Canvas · " + (el("bmc-name").value || "Mon projet");
+    el("bmc-ph-meta").textContent = (el("bmc-who").value ? el("bmc-who").value + " · " : "") + new Date().toLocaleDateString("fr-BE") + " · startupscan.eu";
+  }
+  var t;
+  function changed() {
+    head(); clearTimeout(t);
+    t = setTimeout(function () { status.textContent = save(collect()) ? "Enregistré dans ce navigateur." : "Enregistrement impossible ici : pensez à copier votre texte."; }, 400);
+  }
+  fill(load());
+  FIELDS.forEach(function (f) { el("bmc-" + f).addEventListener("input", function () { if (this.tagName === "TEXTAREA") grow(this); changed(); }); });
+  window.addEventListener("resize", growAll);
+  window.addEventListener("beforeprint", function () { BLOCKS.forEach(function (b) { el("bmc-" + b[0]).style.height = ""; }); });
+  window.addEventListener("afterprint", growAll);
+  el("bmc-print").onclick = function () { head(); window.print(); };
+  el("bmc-example").onclick = function () {
+    var cur = collect(), empty = BLOCKS.every(function (b) { return !cur[b[0]].trim(); });
+    if (!empty && !confirm("Remplacer votre canvas par l'exemple ? Votre texte actuel sera perdu.")) return;
+    fill(EXAMPLE); changed();
+  };
+  el("bmc-clear").onclick = function () {
+    if (!confirm("Effacer tout le canvas ?")) return;
+    fill({}); changed();
+  };
+  el("bmc-copy").onclick = function () {
+    var d = collect(), order = BLOCKS.slice().sort(function (a, b) { return a[1] - b[1]; });
+    var txt = "BUSINESS MODEL CANVAS — " + (d.name || "Mon projet") + (d.who ? " (" + d.who + ")" : "") + "\n\n" +
+      order.map(function (b) { return b[2].toUpperCase() + "\n" + (d[b[0]].trim() || "—"); }).join("\n\n") + "\n";
+    function ok() { status.textContent = "Copié. Collez-le dans votre business plan."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+    function fallback() { var a = document.createElement("textarea"); a.value = txt; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); ok(); } catch (e) { status.textContent = "Copie impossible : sélectionnez le texte à la main."; } a.remove(); }
+  };
+})();
+</script>
+</body>
+</html>
